@@ -1,0 +1,26 @@
+package com.wzz.forever_love_sword.concerto.enums;
+
+import net.minecraft.network.chat.Component;
+import com.wzz.forever_love_sword.concerto.api.SimpleStringIdentifiable;
+
+public enum SearchType implements SimpleStringIdentifiable {
+    // 网易云 1: 单曲, 10: 专辑, 100: 歌手, 1000: 歌单, 1002: 用户, 1004: MV, 1006: 歌词, 1009: 电台, 1014: 视频
+    MUSIC(1, 0, "song", "song"),
+    ALBUM(10, 2, "album", "album"),
+    PLAYLIST(1000, 3, "playlist", "special");
+
+    public final int neteaseKey, qqKey;
+    public final String qqSuffix;
+    public final String kuGouKey;
+
+    SearchType(int neteaseKey, int qqKey, String qqSuffix, String kuGouKey) {
+        this.neteaseKey = neteaseKey;
+        this.qqKey = qqKey;
+        this.qqSuffix = qqSuffix;
+        this.kuGouKey = kuGouKey;
+    }
+
+    public Component getName() {
+        return Component.translatable("concerto.search_type." + this.asString());
+    }
+}

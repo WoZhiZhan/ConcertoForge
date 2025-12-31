@@ -1,0 +1,7 @@
+# configuration file for the tritonus library
+#
+
+com.wzz.forever_love_sword.api.tritonus.midi.file.StandardMidiFileWriter
+
+# end
+#
